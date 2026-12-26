@@ -1,0 +1,15 @@
+asyncapi: 2.6.0
+info: { title: A shop, version: 1.0.0 }
+channels:
+  /:
+    publish:
+      message: { payload: { type: object, properties: { order: { type: string } } } }
+    subscribe:
+      message:
+        oneOf:
+          - $ref: '#/components/messages/invoicePaid'
+          - { payload: { type: object, properties: { total: { type: integer } } } }
+components:
+  messages:
+    invoicePaid:
+      payload: { type: object, properties: { type: { const: invoice.paid } } }

@@ -1,0 +1,13 @@
+{
+  "title": "webhook-drill",
+  "description": "A fire drill for your webhook receiver. Reads the events out of an AsyncAPI document, sends them to your server signed, repeated, old and forged, and says what it gets wrong.",
+  "links": {
+    "repoUrl": "https://github.com/alexadams6ix/webhook-drill"
+  },
+  "filters": {
+    "language": ["JavaScript", "TypeScript"],
+    "technology": ["Node js"],
+    "categories": ["mocking-and-testing", "cli"],
+    "hasCommercial": false
+  }
+}

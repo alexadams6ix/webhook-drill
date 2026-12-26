@@ -1,0 +1,62 @@
+openapi: 3.1.1
+info: { title: A shop, version: 1.0.0 }
+paths: {}
+webhooks:
+  invoicePaid:
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/Event'
+                - properties: { type: { const: invoice.paid }, data: { $ref: '#/components/schemas/Invoice' } }
+  invoice.failed:
+    post:
+      parameters:
+        - { in: header, name: X-Shop-Region, schema: { type: string }, example: ca }
+      requestBody: { $ref: '#/components/requestBodies/Failed' }
+  settings.open: { $ref: '#/components/pathItems/Settings' }
+  picture.ready:
+    post:
+      requestBody: { content: { image/png: {} } }
+components:
+  pathItems:
+    Settings:
+      post:
+        requestBody:
+          content:
+            application/vnd.shop+json:
+              schema:
+                type: object
+                properties:
+                  event: { enum: [settings.closed, settings.open] }
+                  folder: { $ref: '#/components/schemas/Folder' }
+  requestBodies:
+    Failed:
+      content:
+        application/json:
+          examples:
+            first: { value: { id: evt_5e6f7a8b, type: invoice.failed, data: { reason: card } } }
+  schemas:
+    Event:
+      type: object
+      required: [id, type, sent]
+      properties:
+        id: { type: string, pattern: '^evt_[0-9a-f]{16}$' }
+        type: { type: string }
+        sent: { type: string, format: date-time }
+    Invoice:
+      type: object
+      properties:
+        total: { type: number, exclusiveMinimum: 0 }
+        currency: { enum: [null, CAD, USD] }
+        lines: { type: array, minItems: 2, items: { type: string, maxLength: 3 } }
+        paid_by: { oneOf: [{ type: 'null' }, { type: object, properties: { email: { type: string, format: email } } }] }
+        tags: { type: [array, 'null'], items: { type: string }, examples: [new, gift] }
+    Folder:
+      type: object
+      required: [name]
+      properties:
+        name: { type: string }
+        inside: { type: array, items: { $ref: '#/components/schemas/Folder' } }

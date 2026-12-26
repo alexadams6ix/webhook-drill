@@ -1,0 +1,31 @@
+name: Test
+on: [push, pull_request]
+permissions: { contents: read }
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node: [20, 22, 24]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: '${{ matrix.node }}' }
+      - run: npm ci
+      - run: npm test
+  as-a-stranger:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - name: Runs straight from GitHub, with the documents of three APIs
+        env: { SPEC: 'github:${{ github.repository }}#${{ github.sha }}' }
+        run: |
+          npx --yes "$SPEC" --help
+          npx --yes "$SPEC" https://api.imagera.ai/openapi.json --show | grep -c '"name": "generation.completed"'
+          npx --yes "$SPEC" https://raw.githubusercontent.com/openai/openai-openapi/HEAD/openapi.yaml --show | grep -c '"name": "response.completed"'
+          npx --yes "$SPEC" https://raw.githubusercontent.com/github/rest-api-description/main/descriptions-next/api.github.com/api.github.com.json --event push --show | grep '"name": "push"'

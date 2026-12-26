@@ -1,0 +1,700 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Imagera API",
+    "version": "1.0.0",
+    "description": "The webhooks out of https://api.imagera.ai/openapi.json, without the rest."
+  },
+  "webhooks": {
+    "generation.completed": {
+      "post": {
+        "summary": "A request finished",
+        "tags": [
+          "webhooks"
+        ],
+        "security": [],
+        "description": "Signed: check it before you trust it. How: https://platform.imagera.ai/docs",
+        "parameters": [
+          {
+            "name": "Imagera-Webhook-Id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Imagera-Webhook-Timestamp",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Imagera-Webhook-Signature",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Imagera-Webhook-Attempt",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Imagera-Webhook-Event-Type",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Imagera-Webhook-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GenerationEvent"
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "Acknowledge with `2xx` within 10s; a failed delivery is sent again: up to 14 attempts over 1 to 2 hours, a minute apart at first and up to an hour at the end. A `4xx` other than 408, 425 or 429 is permanent."
+          }
+        }
+      }
+    },
+    "generation.failed": {
+      "post": {
+        "summary": "A request failed",
+        "tags": [
+          "webhooks"
+        ],
+        "security": [],
+        "description": "Signed: check it before you trust it. How: https://platform.imagera.ai/docs",
+        "parameters": [
+          {
+            "name": "Imagera-Webhook-Id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Imagera-Webhook-Timestamp",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Imagera-Webhook-Signature",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Imagera-Webhook-Attempt",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Imagera-Webhook-Event-Type",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Imagera-Webhook-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GenerationEvent"
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "Acknowledge with `2xx` within 10s; a failed delivery is sent again: up to 14 attempts over 1 to 2 hours, a minute apart at first and up to an hour at the end. A `4xx` other than 408, 425 or 429 is permanent."
+          }
+        }
+      }
+    },
+    "generation.cancelled": {
+      "post": {
+        "summary": "A request was cancelled",
+        "tags": [
+          "webhooks"
+        ],
+        "security": [],
+        "description": "Signed: check it before you trust it. How: https://platform.imagera.ai/docs",
+        "parameters": [
+          {
+            "name": "Imagera-Webhook-Id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Imagera-Webhook-Timestamp",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Imagera-Webhook-Signature",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Imagera-Webhook-Attempt",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Imagera-Webhook-Event-Type",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Imagera-Webhook-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GenerationEvent"
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "Acknowledge with `2xx` within 10s; a failed delivery is sent again: up to 14 attempts over 1 to 2 hours, a minute apart at first and up to an hour at the end. A `4xx` other than 408, 425 or 429 is permanent."
+          }
+        }
+      }
+    },
+    "balance.low": {
+      "post": {
+        "summary": "Your API balance is running low",
+        "tags": [
+          "webhooks"
+        ],
+        "security": [],
+        "description": "Signed: check it before you trust it. How: https://platform.imagera.ai/docs",
+        "parameters": [
+          {
+            "name": "Imagera-Webhook-Id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Imagera-Webhook-Timestamp",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Imagera-Webhook-Signature",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Imagera-Webhook-Attempt",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Imagera-Webhook-Event-Type",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Imagera-Webhook-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BalanceEvent"
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "Acknowledge with `2xx` within 10s; a failed delivery is sent again: up to 14 attempts over 1 to 2 hours, a minute apart at first and up to an hour at the end. A `4xx` other than 408, 425 or 429 is permanent."
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "BalanceEvent": {
+        "type": "object",
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "description": "The same on every try to deliver this event: skip one you have already handled."
+          },
+          "event_type": {
+            "type": "string",
+            "enum": [
+              "balance.low"
+            ]
+          },
+          "api_version": {
+            "type": "string",
+            "enum": [
+              "2026-07-31"
+            ]
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "request_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "ERROR"
+            ]
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "level": {
+                "type": "string",
+                "enum": [
+                  "below_25_percent",
+                  "below_10_percent",
+                  "empty"
+                ]
+              },
+              "available_usd": {
+                "type": "number"
+              },
+              "held_usd": {
+                "type": "number"
+              },
+              "balance_usd": {
+                "type": "number"
+              },
+              "last_top_up_usd": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "thresholds_usd": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "below_25_percent": {
+                    "type": "number"
+                  },
+                  "below_10_percent": {
+                    "type": "number"
+                  }
+                }
+              },
+              "top_up_url": {
+                "type": "string",
+                "format": "uri"
+              }
+            },
+            "required": [
+              "level",
+              "available_usd",
+              "held_usd",
+              "balance_usd",
+              "last_top_up_usd",
+              "thresholds_usd",
+              "top_up_url"
+            ]
+          },
+          "error": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ]
+          }
+        },
+        "required": [
+          "event_id",
+          "event_type",
+          "api_version",
+          "created_at",
+          "request_id",
+          "status",
+          "data",
+          "error"
+        ]
+      },
+      "GenerationEvent": {
+        "type": "object",
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "description": "The same on every try to deliver this event: skip one you have already handled."
+          },
+          "event_type": {
+            "type": "string",
+            "enum": [
+              "generation.completed",
+              "generation.failed",
+              "generation.cancelled"
+            ]
+          },
+          "api_version": {
+            "type": "string",
+            "enum": [
+              "2026-07-31"
+            ]
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "request_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "ERROR"
+            ]
+          },
+          "data": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RunResult"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "gateway_request_id": {
+                    "type": "string",
+                    "description": "Always the `request_id`."
+                  },
+                  "output_count": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "How many files the result has; the extra ones are not counted."
+                  }
+                },
+                "required": [
+                  "gateway_request_id",
+                  "output_count"
+                ]
+              }
+            ]
+          },
+          "error": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ]
+          }
+        },
+        "required": [
+          "event_id",
+          "event_type",
+          "api_version",
+          "created_at",
+          "request_id",
+          "status",
+          "data",
+          "error"
+        ]
+      },
+      "MediaFile": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "file_name": {
+            "type": "string"
+          },
+          "content_type": {
+            "type": "string",
+            "description": "The file's type, such as `video/mp4`."
+          }
+        },
+        "required": [
+          "url",
+          "file_name",
+          "content_type"
+        ]
+      },
+      "RunResult": {
+        "type": "object",
+        "description": "A finished run. Its files stand under the key of what the model makes (`images`, `videos`, `audio`, `files`); `x-imagera-output-key` on each model's path says which.",
+        "properties": {
+          "request_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "IN_QUEUE",
+              "IN_PROGRESS",
+              "COMPLETED",
+              "FAILED",
+              "CANCELLED"
+            ]
+          },
+          "model": {
+            "type": "string",
+            "description": "The model's public id."
+          },
+          "credits_used": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "timings": {
+            "type": "object",
+            "properties": {
+              "submitted_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "completed_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "inference_seconds": {
+                "type": "number",
+                "minimum": 0,
+                "description": "From the moment it was sent until it was finished."
+              }
+            }
+          },
+          "images": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MediaFile"
+            }
+          },
+          "videos": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MediaFile"
+            }
+          },
+          "audio": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MediaFile"
+            }
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MediaFile"
+            }
+          },
+          "extras": {
+            "type": "object",
+            "description": "Files the run made beside its result, by name. Absent when there is none; the model's page says which it has and what to set.",
+            "properties": {
+              "last_frame": {
+                "$ref": "#/components/schemas/MediaFile",
+                "description": "The last frame of the clip, as a picture."
+              },
+              "rigged_model": {
+                "$ref": "#/components/schemas/MediaFile",
+                "description": "The 3D model with a skeleton inside."
+              },
+              "animated_model": {
+                "$ref": "#/components/schemas/MediaFile",
+                "description": "The 3D model playing the movement you chose."
+              },
+              "walking_model": {
+                "$ref": "#/components/schemas/MediaFile",
+                "description": "The 3D model walking."
+              },
+              "running_model": {
+                "$ref": "#/components/schemas/MediaFile",
+                "description": "The 3D model running."
+              },
+              "game_model": {
+                "$ref": "#/components/schemas/MediaFile",
+                "description": "A light version of the 3D model with all its textures and maps, ready for games."
+              },
+              "usdz_model": {
+                "$ref": "#/components/schemas/MediaFile",
+                "description": "The light version as a USDZ file, for AR on Apple devices."
+              }
+            },
+            "additionalProperties": {
+              "$ref": "#/components/schemas/MediaFile"
+            }
+          },
+          "metadata": {
+            "type": "object",
+            "description": "Other data a model answers with, such as a detection verdict.",
+            "additionalProperties": true
+          },
+          "cost": {
+            "type": "object",
+            "properties": {
+              "usd": {
+                "type": "number",
+                "minimum": 0
+              },
+              "held_usd": {
+                "type": "number",
+                "minimum": 0
+              },
+              "currency": {
+                "type": "string",
+                "enum": [
+                  "usd"
+                ]
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "held",
+                  "settled",
+                  "released"
+                ]
+              }
+            },
+            "required": [
+              "usd",
+              "currency",
+              "status"
+            ]
+          },
+          "test": {
+            "type": "boolean",
+            "description": "Only on a request of a test key."
+          }
+        },
+        "required": [
+          "request_id",
+          "status",
+          "model",
+          "credits_used",
+          "timings"
+        ],
+        "additionalProperties": true
+      }
+    }
+  }
+}

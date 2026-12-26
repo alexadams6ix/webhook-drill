@@ -1,0 +1,32 @@
+asyncapi: 3.1.0
+info: { title: A shop, version: 1.0.0 }
+channels:
+  webhooks:
+    address: /
+    messages:
+      invoicePaid: { $ref: '#/components/messages/invoicePaid' }
+      invoiceFailed:
+        name: invoice.failed
+        payload:
+          schemaFormat: application/schema+yaml;version=draft-07
+          schema: { type: object, properties: { total: { type: integer, minimum: 5 } } }
+      picture: { contentType: image/png, payload: { type: string } }
+  orders:
+    address: /orders
+    messages:
+      order: { payload: { type: object } }
+operations:
+  tell:
+    action: send
+    channel: { $ref: '#/channels/webhooks' }
+  takeOrder:
+    action: receive
+    channel: { $ref: '#/channels/orders' }
+components:
+  messages:
+    invoicePaid:
+      name: invoice.paid
+      payload: { type: object }
+      examples:
+        - headers: { X-Try: 1 }
+          payload: { type: invoice.paid, total: 12.5 }
