@@ -27,5 +27,7 @@ jobs:
         run: |
           npx --yes "$SPEC" --help
           npx --yes "$SPEC" https://api.imagera.ai/openapi.json --show | grep -c '"name": "generation.completed"'
-          npx --yes "$SPEC" https://raw.githubusercontent.com/openai/openai-openapi/HEAD/openapi.yaml --show | grep -c '"name": "response.completed"'
-          npx --yes "$SPEC" https://raw.githubusercontent.com/github/rest-api-description/main/descriptions-next/api.github.com/api.github.com.json --event push --show | grep '"name": "push"'
+          curl -sSfL --retry 6 --retry-all-errors -o openai.yaml https://raw.githubusercontent.com/openai/openai-openapi/HEAD/openapi.yaml
+          npx --yes "$SPEC" openai.yaml --show | grep -c '"name": "response.completed"'
+          curl -sSfL --retry 6 --retry-all-errors -o github.json https://raw.githubusercontent.com/github/rest-api-description/main/descriptions-next/api.github.com/api.github.com.json
+          npx --yes "$SPEC" github.json --event push --show | grep '"name": "push"'
