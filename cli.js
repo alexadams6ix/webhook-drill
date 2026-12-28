@@ -57,8 +57,8 @@ async function main() {
   }
   if (values.event) {
     const missing = values.event.filter((name) => !found.some((event) => event.name === name));
-    if (missing.length) stop(`There is no event "${missing[0]}". There are:\n  ${found.map(({ name }) => name).join('\n  ')}`);
-    found = values.event.map((name) => found.find((event) => event.name === name));
+    if (missing.length) stop(`There is no event "${missing[0]}". There are:\n  ${[...new Set(found.map(({ name }) => name))].join('\n  ')}`);
+    found = values.event.flatMap((name) => found.filter((event) => event.name === name));
   }
   if (values.show) return console.log(JSON.stringify(found, null, 2));
 
@@ -79,7 +79,7 @@ async function main() {
       continue;
     }
     const word = result.ok ? 'ok   ' : result.ok === null ? '?    ' : 'WRONG';
-    const what = result.check === 'a real event' ? `${result.check}: ${result.event}` : result.check;
+    const what = result.check === 'a real event' ? `${result.check}: ${result.event}${result.example ? ` (${result.example})` : ''}` : result.check;
     console.log(`${word}  ${what.padEnd(46)} ${result.status}${typeof result.status === 'number' ? ` in ${result.ms} ms` : ''}`);
     if (result.why) console.log(`       ${result.why}`);
   }

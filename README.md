@@ -39,7 +39,7 @@ It ends with 0 when all is right, with 1 when something is wrong and with 2 when
 
 | Your server gets | It should | Why |
 | --- | --- | --- |
-| every event of the document, once | take it (2xx) | If it refuses the first one, the drill ends there: a server that refuses everything also refuses forged events. |
+| every event of the document, once for each of its examples | take it (2xx) | If it refuses the first one, the drill ends there: a server that refuses everything also refuses forged events. |
 | the same event again | take it | Senders repeat an event when your answer got lost. |
 | the same JSON with other spaces and `\/` | take it | The signature belongs to the bytes, not to what `JSON.stringify` makes of them. |
 | an event with a new field | take it | APIs get new fields. |
@@ -59,7 +59,7 @@ Checks that make no sense for a way of signing are left out. GitHub, for instanc
 - AsyncAPI 3: the operations with `action: send`
 - AsyncAPI 2: `subscribe`
 
-An example in the document is sent as it is. Where there is none, an event is made up from the schema. `--show` prints the events and sends nothing.
+The examples in the document are sent as they are. Where there is none, an event is made up from the schema. `--show` prints the events and sends nothing.
 
 We tried it on three public documents. The 34 events of OpenAI and the 4 of our own API came out valid against their schemas. Of the 278 events of GitHub, 220 did; most of the others ask for a field that is an object and `null` at once.
 

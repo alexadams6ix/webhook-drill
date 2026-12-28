@@ -1,6 +1,6 @@
 {
   "name": "webhook-drill",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A fire drill for your webhook receiver. Reads the events out of an OpenAPI or AsyncAPI document, sends them signed, repeated, old and forged, and says what your server gets wrong.",
   "keywords": ["webhook", "webhooks", "asyncapi", "openapi", "standard-webhooks", "signature", "testing", "cli"],
   "homepage": "https://github.com/alexadams6ix/webhook-drill#readme",

@@ -70,6 +70,7 @@ export async function* drill({ events, url, secret, scheme = 'standard', headers
     if (code === 'TIMEOUT') return 'Senders wait for a few seconds only. Answer first, work afterwards.';
     if (code) return 'The connection ended without an answer.';
     if (status >= 300 && status < 400) return 'Senders do not follow redirects. Give them the address it leads to.';
+    if (status >= 500) return 'Your server stumbled over it. Its own log says where.';
     return 'Your server should take this one. Check the secret, the scheme and the address.';
   };
   const took = ({ status }) => status >= 200 && status < 300;
@@ -79,7 +80,7 @@ export async function* drill({ events, url, secret, scheme = 'standard', headers
   // 1. Every event of the document, once, as it is meant to come in.
   for (const event of events) {
     const answer = await send(fresh(event));
-    const result = { check: 'a real event', event: event.name, ok: took(answer), ...answer };
+    const result = { check: 'a real event', event: event.name, ...(event.example && { example: event.example }), ok: took(answer), ...answer };
     if (!result.ok) {
       result.why = why(answer);
       // Refused only because of the way it is written? Then the reason is known.

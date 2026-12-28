@@ -22,6 +22,17 @@ test('OpenAPI: takes the examples of the document and makes up the rest', async 
   assert.equal(settings.body.folder.inside[0].name, 'text', 'a folder in a folder comes to an end');
 });
 
+test('an event with several examples is sent with each', () => {
+  const files = { picture: { type: 'run.done', pictures: ['a'] }, film: { type: 'run.done', films: ['b'] } };
+  const wanted = Object.entries(files).map(([example, body]) => ({ name: 'run.done', example, body, headers: {} }));
+  const examples = { ...Object.fromEntries(Object.entries(files).map(([name, value]) => [name, { value }])), elsewhere: { externalValue: 'https://example.com/run.json' }, empty: null };
+  assert.deepEqual(events({ openapi: '3.1.0', webhooks: { done: { post: { requestBody: { content: { 'application/json': { examples } } } } } } }), wanted);
+
+  const message = { name: 'done', examples: Object.entries(files).map(([name, payload]) => ({ name, payload })) };
+  const twoChannels = { one: { subscribe: { message } }, two: { subscribe: { message } } };
+  assert.deepEqual(events({ asyncapi: '2.6.0', channels: twoChannels }), wanted, 'the same message in two channels is one event');
+});
+
 test('AsyncAPI 3: what the API sends, not what it takes', async () => {
   assert.deepEqual(events(await read('shop.asyncapi.yaml')), [
     { name: 'invoice.paid', body: { type: 'invoice.paid', total: 12.5 }, headers: { 'x-try': '1' } },

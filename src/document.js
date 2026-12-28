@@ -20,7 +20,7 @@ export async function load(place) {
   }
 }
 
-/** Every event the document says its API sends: { name, body, headers }. */
+/** Every event the document says its API sends: { name, body, headers }, and `example` when an event has several of them. */
 export function events(document) {
   if (document?.openapi) return fromOpenApi(document);
   if (document?.asyncapi) return fromAsyncApi(document);
@@ -40,15 +40,15 @@ function fromOpenApi(document) {
     const content = follow(document, operation?.requestBody)?.content ?? {};
     const media = content[Object.keys(content).find(isJson)];
     if (!media) continue;
-    const [first] = Object.values(media.examples ?? {});
-    const body = media.example ?? follow(document, first)?.value ?? sample(document, media.schema, name);
+    const given = Object.entries(media.examples ?? {}).map(([example, one]) => [example, follow(document, one)?.value]).filter(([, value]) => value !== undefined);
+    const bodies = given.length && media.example === undefined ? given : [['', media.example ?? sample(document, media.schema, name)]];
     const headers = [...(path.parameters ?? []), ...(operation.parameters ?? [])]
       .map((parameter) => follow(document, parameter))
       .filter((parameter) => parameter.in === 'header')
       .map((header) => [header.name.toLowerCase(), header.example ?? follow(document, header.schema)?.example ?? follow(document, header.schema)?.const])
       .filter(([, value]) => value !== undefined)
       .map(([header, value]) => [header, String(value)]);
-    found.push({ name: body?.[kind(body)] ?? name, body, headers: Object.fromEntries(headers) });
+    for (const [example, body] of bodies) found.push({ name: body?.[kind(body)] ?? name, ...(bodies.length > 1 && { example }), body, headers: Object.fromEntries(headers) });
   }
   return found;
 }
@@ -62,12 +62,15 @@ function fromAsyncApi(document) {
     const wrapped = message.payload?.schemaFormat !== undefined;
     if (wrapped && /avro|protobuf|raml/.test(message.payload.schemaFormat)) continue;
     const name = message.name ?? key;
-    const [example] = message.examples ?? [];
-    const body = example?.payload ?? sample(document, wrapped ? message.payload.schema : message.payload, name);
-    const headers = Object.entries(example?.headers ?? {}).filter(([, value]) => typeof value !== 'object').map(([header, value]) => [header.toLowerCase(), String(value)]);
-    if (!found.has(name)) found.set(name, { name: body?.[kind(body)] ?? name, body, headers: Object.fromEntries(headers) });
+    if (found.has(name)) continue;
+    const examples = message.examples?.length ? message.examples : [{}];
+    found.set(name, examples.map((example, i) => {
+      const body = example.payload ?? sample(document, wrapped ? message.payload.schema : message.payload, name);
+      const headers = Object.entries(example.headers ?? {}).filter(([, value]) => typeof value !== 'object').map(([header, value]) => [header.toLowerCase(), String(value)]);
+      return { name: body?.[kind(body)] ?? name, ...(examples.length > 1 && { example: example.name ?? String(i + 1) }), body, headers: Object.fromEntries(headers) };
+    }));
   }
-  return [...found.values()];
+  return [...found.values()].flat();
 }
 
 /** Version 2 looks from the outside: what others can subscribe to is what the API sends. */
