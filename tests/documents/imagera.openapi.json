@@ -13,7 +13,7 @@
           "webhooks"
         ],
         "security": [],
-        "description": "Signed: check it before you trust it. How: https://platform.imagera.ai/docs",
+        "description": "Signed: check it before you trust it. How: https://platform.imagera.ai/docs/webhooks",
         "parameters": [
           {
             "name": "Imagera-Webhook-Id",
@@ -70,6 +70,132 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/GenerationEvent"
+              },
+              "examples": {
+                "image": {
+                  "value": {
+                    "event_id": "evt_6e56b4280819b9ae7d2523c0375f025c",
+                    "event_type": "generation.completed",
+                    "api_version": "2026-07-31",
+                    "created_at": "2027-01-03T09:30:17.602Z",
+                    "request_id": "3f0c9a52-7d14-4b8e-9c63-1a5be2f7d840",
+                    "status": "OK",
+                    "data": {
+                      "request_id": "3f0c9a52-7d14-4b8e-9c63-1a5be2f7d840",
+                      "status": "COMPLETED",
+                      "model": "aurasr",
+                      "credits_used": 0,
+                      "timings": {
+                        "submitted_at": "2027-01-03T09:30:05.214803+00:00",
+                        "completed_at": "2027-01-03T09:30:17.602391+00:00",
+                        "inference_seconds": 12.4
+                      },
+                      "images": [
+                        {
+                          "url": "https://example.com/output.jpg",
+                          "file_name": "output.jpg",
+                          "content_type": "image/jpeg"
+                        }
+                      ],
+                      "gateway_request_id": "3f0c9a52-7d14-4b8e-9c63-1a5be2f7d840",
+                      "output_count": 1
+                    },
+                    "error": null
+                  }
+                },
+                "video": {
+                  "value": {
+                    "event_id": "evt_6e56b4280819b9ae7d2523c0375f025c",
+                    "event_type": "generation.completed",
+                    "api_version": "2026-07-31",
+                    "created_at": "2027-01-03T09:30:17.602Z",
+                    "request_id": "3f0c9a52-7d14-4b8e-9c63-1a5be2f7d840",
+                    "status": "OK",
+                    "data": {
+                      "request_id": "3f0c9a52-7d14-4b8e-9c63-1a5be2f7d840",
+                      "status": "COMPLETED",
+                      "model": "bria-video-background-removal",
+                      "credits_used": 0,
+                      "timings": {
+                        "submitted_at": "2027-01-03T09:30:05.214803+00:00",
+                        "completed_at": "2027-01-03T09:30:17.602391+00:00",
+                        "inference_seconds": 12.4
+                      },
+                      "videos": [
+                        {
+                          "url": "https://example.com/output.mp4",
+                          "file_name": "output.mp4",
+                          "content_type": "video/mp4"
+                        }
+                      ],
+                      "gateway_request_id": "3f0c9a52-7d14-4b8e-9c63-1a5be2f7d840",
+                      "output_count": 1
+                    },
+                    "error": null
+                  }
+                },
+                "audio": {
+                  "value": {
+                    "event_id": "evt_6e56b4280819b9ae7d2523c0375f025c",
+                    "event_type": "generation.completed",
+                    "api_version": "2026-07-31",
+                    "created_at": "2027-01-03T09:30:17.602Z",
+                    "request_id": "3f0c9a52-7d14-4b8e-9c63-1a5be2f7d840",
+                    "status": "OK",
+                    "data": {
+                      "request_id": "3f0c9a52-7d14-4b8e-9c63-1a5be2f7d840",
+                      "status": "COMPLETED",
+                      "model": "ace-step-1-5",
+                      "credits_used": 0,
+                      "timings": {
+                        "submitted_at": "2027-01-03T09:30:05.214803+00:00",
+                        "completed_at": "2027-01-03T09:30:17.602391+00:00",
+                        "inference_seconds": 12.4
+                      },
+                      "audio": [
+                        {
+                          "url": "https://example.com/output.mp3",
+                          "file_name": "output.mp3",
+                          "content_type": "audio/mpeg"
+                        }
+                      ],
+                      "gateway_request_id": "3f0c9a52-7d14-4b8e-9c63-1a5be2f7d840",
+                      "output_count": 1
+                    },
+                    "error": null
+                  }
+                },
+                "model3d": {
+                  "value": {
+                    "event_id": "evt_6e56b4280819b9ae7d2523c0375f025c",
+                    "event_type": "generation.completed",
+                    "api_version": "2026-07-31",
+                    "created_at": "2027-01-03T09:30:17.602Z",
+                    "request_id": "3f0c9a52-7d14-4b8e-9c63-1a5be2f7d840",
+                    "status": "OK",
+                    "data": {
+                      "request_id": "3f0c9a52-7d14-4b8e-9c63-1a5be2f7d840",
+                      "status": "COMPLETED",
+                      "model": "imagera-3d-hi3d-3-0-from-image",
+                      "credits_used": 0,
+                      "timings": {
+                        "submitted_at": "2027-01-03T09:30:05.214803+00:00",
+                        "completed_at": "2027-01-03T09:30:17.602391+00:00",
+                        "inference_seconds": 12.4
+                      },
+                      "files": [
+                        {
+                          "url": "https://example.com/output.glb",
+                          "file_name": "output.glb",
+                          "content_type": "model/gltf-binary"
+                        }
+                      ],
+                      "gateway_request_id": "3f0c9a52-7d14-4b8e-9c63-1a5be2f7d840",
+                      "output_count": 1
+                    },
+                    "error": null
+                  }
+                }
               }
             }
           }
@@ -88,7 +214,7 @@
           "webhooks"
         ],
         "security": [],
-        "description": "Signed: check it before you trust it. How: https://platform.imagera.ai/docs",
+        "description": "Signed: check it before you trust it. How: https://platform.imagera.ai/docs/webhooks",
         "parameters": [
           {
             "name": "Imagera-Webhook-Id",
@@ -163,7 +289,7 @@
           "webhooks"
         ],
         "security": [],
-        "description": "Signed: check it before you trust it. How: https://platform.imagera.ai/docs",
+        "description": "Signed: check it before you trust it. How: https://platform.imagera.ai/docs/webhooks",
         "parameters": [
           {
             "name": "Imagera-Webhook-Id",
@@ -238,7 +364,7 @@
           "webhooks"
         ],
         "security": [],
-        "description": "Signed: check it before you trust it. How: https://platform.imagera.ai/docs",
+        "description": "Signed: check it before you trust it. How: https://platform.imagera.ai/docs/webhooks",
         "parameters": [
           {
             "name": "Imagera-Webhook-Id",

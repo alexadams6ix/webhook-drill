@@ -53,7 +53,10 @@ test('made-up events are valid under the schema of the document', async () => {
   formats(ajv);
   ajv.addSchema({ $id: 'document:/', ...document });
   const all = events(document);
-  assert.deepEqual(all.map(({ name }) => name), ['generation.completed', 'generation.failed', 'generation.cancelled', 'balance.low']);
+  assert.deepEqual(all.map(({ name, example }) => [name, example].filter(Boolean).join(': ')), [
+    'generation.completed: image', 'generation.completed: video', 'generation.completed: audio', 'generation.completed: model3d',
+    'generation.failed', 'generation.cancelled', 'balance.low',
+  ]);
   for (const { name, body } of all) {
     const check = ajv.compile({ $ref: `document:/#/webhooks/${name}/post/requestBody/content/application~1json/schema` });
     assert.ok(check(body), `${name}: ${ajv.errorsText(check.errors)}`);

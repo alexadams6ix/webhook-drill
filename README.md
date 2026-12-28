@@ -61,7 +61,7 @@ Checks that make no sense for a way of signing are left out. GitHub, for instanc
 
 The examples in the document are sent as they are. Where there is none, an event is made up from the schema. `--show` prints the events and sends nothing.
 
-We tried it on three public documents. The 34 events of OpenAI and the 4 of our own API came out valid against their schemas. Of the 278 events of GitHub, 220 did; most of the others ask for a field that is an object and `null` at once.
+We tried it on three public documents. The 34 events of OpenAI and the 7 of our own API came out valid against their schemas. Of the 278 events of GitHub, 220 did; most of the others ask for a field that is an object and `null` at once.
 
 Without a document, give it one event of your own: `--body event.json`.
 
